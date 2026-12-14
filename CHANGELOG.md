@@ -1,3 +1,24 @@
+# 0.0.39 (2026-12-14)
+
+* add `./code/jars/jaxb-api-2.3.1.jar` as this functionality is depended on but has been removed in webMethods 12.1
+* add `config/whitelistclasses.xml` to whitelist TundraTN exception classes
+* add `tundra.tn.document.attribute.string.transformer.http:header` to transform TN attribute values using a given HTTP header's value
+* add `tundra.tn.support.system:backup` to save a backup of all Trading Networks components to the following directory and filename: `./backup/system/tradingnetworks/TUNDRA_SYSTEM_BACKUP_TRADINGNETWORKS_<datetime>.zip`, disabled by default
+* change `tundra.tn:receive` to support optionally specifying the HTTP response code returned on success in the package configuration setting `feature/receive/response/code`
+* change `tundra.tn.content:route` and `tundra.tn.content:recognize` to support empty content
+* change `tundra.tn.document.content:add` to log activity message: logs the message "Content part added" if a new content part is added, or "Content part replaced" if an existing content part's content is replaced, in the Trading Networks activity log against the affected bizdoc for better observability
+* change `tundra.tn.document.content:remove` to audit the removal of the content part in the activity log against the bizdoc
+* change `tundra.tn.document.status:set` to return `$status.updated?`
+* change `tundra.tn.document:get` to support optionally including relationships
+* change `tundra.tn.queue:each` to support `$expedite?` for queues with `$ordered?` set to `true`
+* change `tundra.tn:derive` to support derivative filter conditions referencing arbitrary output variables returned by `$service`
+* change `tundra.tn:process` and related services to support `$status.done.force?` input argument to force the user status to be updated to `$status.done` regardless of whether the called `$service` has updated the user status in the interim
+* change Deferred Routing feature to be enabled by default and use 4x processor count for default thread pool size
+* change MIME type parsing methods to support malformed MIME type strings
+* fix `tundra.tn.content:recognize` to to preserve case for `TN_parms/$contentType` values to support the incorrect behaviour of Trading Networks document type pipeline matching performing as case-sensitive comparison. Trading Networks should treat MIME types as case-insensitive as per [Mozilla Development Network](https://developer.mozilla.org/en-US/docs/Web/HTTP/MIME_types) describes, however it currently does not: "MIME types are case-insensitive but are traditionally written in lowercase. The parameter values can be case-sensitive."
+* fix `tundra.tn.content:route` and `tundra.tn.content:recognize` to not raise null content exception and instead ignore null content
+* fix `tundra.tn.profile` shared Java source indentation
+
 # 0.0.38 (2024-07-03)
 
 * update `./code/jars/Tundra.jar` library with same version used by Tundra 0.0.38 (2024-07-03), required for compatibility between the two packages Tundra and TundraTN
